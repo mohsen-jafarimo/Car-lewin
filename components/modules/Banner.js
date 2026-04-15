@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./banner.module.css";
+import Link from "next/link";
 const Banner = () => {
   return (
     <section className={styles.banner}>
@@ -26,9 +27,9 @@ const Banner = () => {
             modern and luxurious vehicles that redefine elegance and
             performance.
           </p>
-          <a href="#cars" className={styles.btn}>
+          <Link href="/cars" className={styles.btn}>
             View Cars
-          </a>
+          </Link>
         </div>
       </div>
     </section>
