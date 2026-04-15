@@ -1,3 +1,4 @@
+import CarDetailPage from '@/components/template/CarDetailPage'
 import React from 'react'
 // export async function generateStaticParams(){
 // const res = await fetch('http://localhost:3000/api/cars')
@@ -9,17 +10,19 @@ import React from 'react'
 
 // }
 
-// export async function getData(params){
-// const res = await fetch('http://localhost:3000/api/cars')
+export async function getData(params){
+const res = await fetch(`http://localhost:3000/api/cars/${params.carId}`,{next:{revalidate:3600}})
+const data = await res.json()
+return data
 
+}
 
-// }
+const CarDetails = async({params}) => {
+    const car = await getData(params)
 
-const CarDetails = () => {
-    // console.log(params);
     
   return (
-    <div>car div</div>
+    <CarDetailPage {...car.data}/>
   )
 }
 
