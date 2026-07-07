@@ -1,0 +1,114 @@
+.header {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 70px;
+  background-color: #0d1117;
+  border-bottom: 1px solid #21262d;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-radius: 10px;
+}
+
+/* ===== بخش چپ: لوگو + عنوان ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.brandTitle {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #e6edf3;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.brandAccent {
+  color: #00d2ff;
+}
+
+/* ===== بخش راست: لینک‌ها ===== */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navLink {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #8b949e;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.navLink:hover {
+  color: #e6edf3;
+  background-color: #21262d;
+}
+
+/* لینک فعال */
+.navLinkActive {
+  color: #00d2ff;
+  background-color: rgba(0, 210, 255, 0.08);
+  text-decoration: none;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.navLinkActive:hover {
+  color: #00d2ff;
+  background-color: rgba(0, 210, 255, 0.15);
+}
+
+/* جداکننده بین لینک‌ها */
+.navSeparator {
+  width: 1px;
+  height: 20px;
+  background-color: #21262d;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 640px) {
+  .header {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .brandTitle {
+    font-size: 17px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navLink {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+}

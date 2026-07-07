@@ -1,0 +1,192 @@
+.banner {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* ارتفاع تمام صفحه */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* ========== کانتینر تصویر ========== */
+.imageWrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ========== لایه تیره (overlay) ========== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  z-index: 1;
+}
+
+/* ========== محتوای متنی ========== */
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.textContainer {
+  max-width: 650px;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* ========== عنوان ========== */
+.title {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* خط تزئینی زیر عنوان */
+.title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #d4af37, #f5e6a3);
+  margin-top: 1.2rem;
+  border-radius: 2px;
+}
+
+/* ========== توضیحات ========== */
+.description {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2.5rem;
+  max-width: 550px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== دکمه ========== */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  background: linear-gradient(135deg, #d4af37, #f5e6a3);
+  border-radius: 50px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+  color: #000;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+/* ========== انیمیشن ورود ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== رسپانسیو برای موبایل ========== */
+@media (max-width: 768px) {
+  .banner {
+    min-height: 100vh;
+    align-items: center;
+    text-align: center;
+  }
+
+  .textContainer {
+    max-width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .title::after {
+    margin: 1rem auto 0;
+  }
+
+  .description {
+    max-width: 100%;
+    font-size: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+  }
+
+  /* تغییر گرادیان overlay برای موبایل */
+  .overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+}
+
+/* تبلت */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .textContainer {
+    max-width: 500px;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+}

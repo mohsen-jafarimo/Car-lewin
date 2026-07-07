@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  cart      Cart?    
+  createdAt DateTime @default(now())
+}
+
+
+model Car {
+  id       Int       @id @default(autoincrement()) 
+  name     String
+  brand    String
+  price    Int
+  country  String
+  year     Int
+  speed    Int
+  hp       Int
+  quantity Int
+  cartItems CartItem[] 
+}
+
+model Cart {
+  id        Int        @id @default(autoincrement())
+  userId    Int        @unique 
+  user      User       @relation(fields: [userId], references: [id])
+  items     CartItem[]
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        Int    @id @default(autoincrement())
+  cartId    Int
+  cart      Cart   @relation(fields: [cartId], references: [id])
+  carId     Int
+  car       Car    @relation(fields: [carId], references: [id])
+  quantity  Int  
+  }
