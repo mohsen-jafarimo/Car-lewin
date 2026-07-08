@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 // import Card from "../modules/Card";
 import styles from "./Cars.module.css";
 
-const CarsPage = () => {
+const CarsPage = ({data}) => {
   const [query, setQuery] = useState({ Brand: "", Price: "" });
 
   useEffect(() => {
@@ -52,10 +52,8 @@ const CarsPage = () => {
           <button onClick={searchHandler}>Search</button>
         </div>
         <div className={styles.cards}>
-          {/* {!data.length ? (
-            <img src="/images/search.png" alt="Category" />
-          ) : null}
-          {data.map((food) => (
+          {!data.length ? (<h3>Search Car..</h3>) : null}
+          {/* {data.map((food) => (
             <Card key={food.id} {...food} />
           ))} */}
         </div>
