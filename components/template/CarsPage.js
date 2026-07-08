@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import styles from "./Cars.module.css";
 
 const CarsPage = () => {
-  const [query, setQuery] = useState({ difficulty: "", time: "" });
+  const [query, setQuery] = useState({ Brand: "", Price: "" });
 
   useEffect(() => {
     console.log("hello");
@@ -27,15 +27,27 @@ const CarsPage = () => {
             name="difficulty"
             onChange={changeHandler}
           >
-            <option value="">Difficulty</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
+            <option value="">Brand</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Honda">Honda</option>
+            <option value="Ford">Ford</option>
+            <option value="Tesla">Tesla</option>
+            <option value="Audi">Audi</option>
+            <option value="BMW">BMW</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+          <option value="Mazda">Mazda</option>
+            <option value="KIA">KIA</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Nissan">Nissan</option>
+            <option value="Land Rover">Land Rover</option>
+            <option value="Porsche">Porsche</option>
           </select>
           <select value={query.time} name="time" onChange={changeHandler}>
-            <option value="">Cooking Time</option>
-            <option value="more">More than 30 min</option>
-            <option value="less">Less than 30 min</option>
+            <option value="">Price</option>
+            <option value="more 40000">More than 40000 $</option>
+            <option value="less 40000">Less than 40000 $</option>
+            <option value="100000">More than 100000 $</option>
+
           </select>
           <button onClick={searchHandler}>Search</button>
         </div>
