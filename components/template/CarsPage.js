@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-// import Card from "../modules/Card";
+import { useRouter} from "next/navigation";
 import styles from "./Cars.module.css";
 import Card from "../modules/Card";
 
 const CarsPage = ({data}) => {
   const [query, setQuery] = useState({ Brand: "", Price: "" });
-
+const router = useRouter()
   useEffect(() => {
     console.log("hello");
   }, []);
@@ -16,7 +16,12 @@ const CarsPage = ({data}) => {
   };
 
   const searchHandler = () => {
-    console.log("hello");
+    const params = new URLSearchParams({
+      Brand:query.Brand,
+      Price:query.Price
+    })
+
+    router.push(`/cars?${params.toString()}`)
   };
   return (
     <div className={styles.container}>
@@ -24,8 +29,8 @@ const CarsPage = ({data}) => {
       <div className={styles.subContainer}>
         <div className={styles.select}>
           <select
-            value={query.difficulty}
-            name="difficulty"
+            value={query.Brand}
+            name="Brand"
             onChange={changeHandler}
           >
             <option value="">Brand</option>
@@ -43,11 +48,11 @@ const CarsPage = ({data}) => {
             <option value="Land Rover">Land Rover</option>
             <option value="Porsche">Porsche</option>
           </select>
-          <select value={query.time} name="time" onChange={changeHandler}>
+          <select value={query.Price} name="Price" onChange={changeHandler}>
             <option value="">Price</option>
-            <option value="more 40000">More than 40000 $</option>
-            <option value="less 40000">Less than 40000 $</option>
-            <option value="100000">More than 100000 $</option>
+            <option value="more-40000">More than 40000 $</option>
+            <option value="less-40000">Less than 40000 $</option>
+            <option value="more-100000">More than 100000 $</option>
 
           </select>
           <button onClick={searchHandler}>Search</button>
