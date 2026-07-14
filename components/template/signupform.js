@@ -1,12 +1,12 @@
 "use client"
 import { useState } from "react";
 import styles from  "./signup.module.css";
-
+import { useRouter } from "next/navigation";
 function SignupForm() {
     // const [name , setName]= useState('')
     const [email , setEmail]= useState('')
     const [password , setPassword]= useState('')
-
+const router = useRouter()
 const submitHandler =async()=>{
   const res = await fetch('/api/auth/signup' ,{
     method:'POST',
@@ -18,7 +18,7 @@ const submitHandler =async()=>{
   })
     const data = await res.json()
     console.log(data);
-    
+    if(data.message ==="User created successfully") router.push('/signin')
 }
 
   return (
