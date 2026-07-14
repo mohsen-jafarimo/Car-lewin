@@ -1,0 +1,38 @@
+import { verifyPassword } from '@/lib/auth'
+import {prisma} from '@/lib/prisma'
+import { sign } from 'jsonwebtoken'
+import { NextResponse } from 'next/server'
+
+export async function POST(request) {
+    const {email , password } = request.json()
+    const expiration = 24*60*60
+
+    if(!email || !password ){
+        return NextResponse.json({status:422 , message:'invalid user Data'})
+    }
+
+    const user = await prisma.user.findUnique({
+        where:{email}
+    })
+
+    if(!user){
+        return NextResponse.json({status:404 , message :'user doesnt exist! '})
+    }
+
+    const isValid = await verifyPassword(password , user.password)
+
+    if(!isValid){
+        return NextResponse.json({status:422 , message:'username or password is incorrect'})
+    }
+
+    const token = sign({email} , process.env.SECRET_KEY , {expiresIn:expiration})
+
+    NextResponse.json({status:200 , message:'logged in' , data:{email:user.email}}).cookies.set({
+        name:'token' , 
+        value:token,
+        maxAge:expiration,
+        path:'/',
+        httpOnly:true
+
+    })
+}
