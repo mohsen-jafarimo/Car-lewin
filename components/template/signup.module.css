@@ -1,0 +1,219 @@
+/* *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2,#6dd5ed);
+    background-size:400% 400%;
+    animation:gradient 10s ease infinite;
+    padding:20px;
+} */
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.signup_card{
+    width:100%;
+    max-width:430px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:25px;
+    padding:45px 35px;
+    color:#211515;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.signup_card h1{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.signup_card p{
+    text-align:center;
+    color:#130e0e;
+    margin-bottom:30px;
+}
+
+.input_box{
+    display:flex;
+    align-items:center;
+    background:rgba(255,255,255,.15);
+    margin-bottom:18px;
+    padding:14px 18px;
+    border-radius:14px;
+    transition:.3s;
+}
+
+.input_box:hover{
+    background:rgba(255,255,255,.22);
+}
+
+.input_box i{
+    color:rgb(0, 0, 0);
+    margin-right:12px;
+    font-size:18px;
+}
+
+.input_box input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:rgb(26, 21, 21);
+    font-size:15px;
+}
+
+
+
+.container button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    margin-top:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    background:white;
+    color:#6c63ff;
+    transition:.3s;
+}
+
+.container button:hover{
+    transform:translateY(-3px);
+    background:#f4f4f4;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    margin:28px 0;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,.4);
+}
+
+.divider span{
+    margin:0 15px;
+    color:rgb(27, 20, 20);
+    font-size:14px;
+}
+
+.social-buttons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+}
+
+.social-buttons a{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    color:white;
+    font-size:22px;
+    transition:.3s;
+}
+
+.google{
+    background:#ea4335;
+}
+
+.facebook{
+    background:#1877f2;
+}
+
+.github{
+    background:#333;
+}
+
+.social-buttons a:hover{
+    transform:translateY(-6px) scale(1.1);
+}
+
+.login_link{
+    text-align:center;
+    margin-top:28px;
+    color:#eee;
+}
+
+.login_link a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.login_link a:hover{
+    text-decoration:underline;
+}
+
+/* Tablet */
+@media(max-width:768px){
+
+.signup_card{
+    padding:35px 25px;
+}
+
+.signup_card h1{
+    font-size:30px;
+}
+
+}
+
+/* Mobile */
+@media(max-width:480px){
+
+.signup_card{
+    padding:30px 20px;
+    border-radius:20px;
+}
+
+.signup_card h1{
+    font-size:26px;
+}
+
+.container button {
+    padding:14px;
+}
+
+.input_box{
+    padding:13px 15px;
+}
+
+.social_buttons a{
+    width:45px;
+    height:45px;
+    font-size:20px;
+}
+
+}
