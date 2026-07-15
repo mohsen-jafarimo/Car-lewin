@@ -4,8 +4,10 @@ import { sign } from 'jsonwebtoken'
 import { NextResponse } from 'next/server'
 
 export async function POST(request) {
-    const {email , password } = request.json()
+   try {
+     const {email , password } =await request.json()
     const expiration = 24*60*60
+
 
     if(!email || !password ){
         return NextResponse.json({status:422 , message:'invalid user Data'})
@@ -27,7 +29,12 @@ export async function POST(request) {
 
     const token = sign({email} , process.env.SECRET_KEY , {expiresIn:expiration})
 
-    NextResponse.json({status:200 , message:'logged in' , data:{email:user.email}}).cookies.set({
+    const response =NextResponse.json(
+        {status:200 , message:'logged in' , data:{email:user.email}}
+    )
+
+
+    response.cookies.set({
         name:'token' , 
         value:token,
         maxAge:expiration,
@@ -35,4 +42,13 @@ export async function POST(request) {
         httpOnly:true
 
     })
+    return response;
+   } catch (err) {
+      console.error(error);
+
+    return NextResponse.json(
+      { message: "Internal server error" },
+      { status: 500 }
+    )
+   }
 }

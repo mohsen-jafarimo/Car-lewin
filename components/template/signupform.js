@@ -2,6 +2,7 @@
 import { useState } from "react";
 import styles from  "./signup.module.css";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 function SignupForm() {
     // const [name , setName]= useState('')
     const [email , setEmail]= useState('')
@@ -18,7 +19,7 @@ const submitHandler =async()=>{
   })
     const data = await res.json()
     console.log(data);
-    if(data.message ==="User created successfully") router.push('/signin')
+    if(data.message ==="User created successfully") router.push('/login')
 }
 
   return (
@@ -70,7 +71,7 @@ const submitHandler =async()=>{
         </div> */}
 
         <div className={styles.login_link}>
-          Already have an account? <a href="#">Login</a>
+          Already have an account? <Link href={'/login'}>Login</Link>
         </div>
       </div>
     </div>
