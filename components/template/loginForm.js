@@ -1,5 +1,5 @@
 "use client"
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import Link from "next/link";
 import styles from './signup.module.css'
 import { useRouter } from 'next/navigation';
@@ -9,6 +9,15 @@ function LoginForm() {
     const [email , setEmail]= useState('')
     const [password , setPassword]= useState('')
     const router = useRouter()
+
+    useEffect(()=>{
+async function getStatus() {
+const res = await fetch('/api/status')
+const data = await res.json() 
+data.status === 200 ? router.replace('/dashboard') : null
+}
+getStatus()
+    },[])
 const submitHandler =async()=>{
   const res = await fetch('/api/auth/signin' ,{
     method:'POST',
