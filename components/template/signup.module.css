@@ -164,11 +164,11 @@ body{
 .login_link{
     text-align:center;
     margin-top:28px;
-    color:#eee;
+    
 }
 
 .login_link a{
-    color:white;
+    
     text-decoration:none;
     font-weight:600;
 }

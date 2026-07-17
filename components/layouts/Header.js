@@ -1,11 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
+import Signout from "../modules/Signout";
+import { checkAuth } from "@/lib/auth";
 
 function Header() {
-  const pathname = usePathname();
+const token = checkAuth()
 
   return (
     <header className={styles.header}>
@@ -36,20 +35,12 @@ function Header() {
       <nav className={styles.nav}>
         <Link
           href="/cars"
-          className={
-            pathname === "/cars" ? styles.navLinkActive : styles.navLink
+          className={styles.navLink
           }
         >
           Cars
         </Link>
-        <Link
-          href="/about"
-          className={
-            pathname === "/about" ? styles.navLinkActive : styles.navLink
-          }
-        >
-          About
-        </Link>
+     {token ? <Signout/> : <Link href="/signup" className={styles.navLink}>Signup</Link>}
       </nav>
     </header>
   );

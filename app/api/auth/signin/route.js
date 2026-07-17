@@ -44,7 +44,7 @@ export async function POST(request) {
     })
     return response;
    } catch (err) {
-      console.error(error);
+      
 
     return NextResponse.json(
       { message: "Internal server error" },

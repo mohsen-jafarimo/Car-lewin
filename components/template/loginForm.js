@@ -14,7 +14,7 @@ function LoginForm() {
 async function getStatus() {
 const res = await fetch('/api/status')
 const data = await res.json() 
-data.status === 200 ? router.replace('/dashboard') : null
+     data.status === 200 ? router.replace('/dashboard') : null
 }
 getStatus()
     },[])
@@ -31,7 +31,10 @@ const submitHandler =async()=>{
    
     console.log(data);
     
-    if(data.message === 'logged in') router.push('/dashboard')
+    if(data.message === 'logged in') {
+      router.push('/dashboard')
+       router.refresh()
+    }
     
     
 }
