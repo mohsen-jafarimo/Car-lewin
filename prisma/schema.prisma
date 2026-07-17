@@ -18,6 +18,7 @@ model User {
  password   String
   cart      Cart?    
   createdAt DateTime @default(now())
+  isAdmin   Boolean  @default(false) 
 }
 
 
@@ -48,5 +49,4 @@ model CartItem {
   cart      Cart   @relation(fields: [cartId], references: [id])
   carId     Int
   car       Car    @relation(fields: [carId], references: [id])
-  quantity  Int  
   }
