@@ -6,7 +6,7 @@ import { NextResponse } from 'next/server'
 export async function POST(request) {
    try {
     const { email, password } = await request.json();
-
+    const adminEmail = process.env.ADMIN_EMAIL
     if (!email || !password) {
       return NextResponse.json(
         { message: "Email and password are required" },
@@ -31,6 +31,7 @@ export async function POST(request) {
       data: {
         email,
         password: hashedPassword,
+        isAdmin:email ===adminEmail
       },
     });
 
