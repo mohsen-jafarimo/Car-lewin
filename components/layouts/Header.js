@@ -2,6 +2,8 @@ import Link from "next/link";
 import styles from "./Header.module.css";
 import Signout from "../modules/Signout";
 import { checkAuth } from "@/lib/auth";
+import CartIcon from "../icons/cart";
+
 
 function Header() {
 const token = checkAuth()
@@ -30,9 +32,12 @@ const token = checkAuth()
           Lewin <span className={styles.brandAccent}>Car</span>
         </span>
       </Link>
-
+  
       {/* ===== سمت راست: لینک‌های ناوبری ===== */}
       <nav className={styles.nav}>
+     <div className={styles.icon}>
+<Link href='/cart'><CartIcon/></Link>
+     </div>
         <Link
           href="/cars"
           className={styles.navLink

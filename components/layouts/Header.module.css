@@ -53,6 +53,11 @@
   gap: 8px;
 }
 
+.icon svg{
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
 .navLink {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 15px;
