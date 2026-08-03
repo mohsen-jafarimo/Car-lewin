@@ -18,7 +18,7 @@ const NoAuth = () => {
         </div>
         <div className={styles.caption}>
           <h2>Your Cart is Empty</h2>
-          <p>you do not choose any car ! Start your Car Now </p>
+          <p>you do not choose any car ! Start your purchase Now </p>
           <button onClick={() => router.push("/signup")}>
             Signin And Start{" "}
           </button>
